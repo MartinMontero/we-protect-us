@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { asRow } from '@/lib/utils';
 
 export interface Profile {
   id: string;
@@ -51,7 +52,7 @@ export const useProfile = () => {
         throw error;
       }
 
-      setProfile(data);
+      setProfile(asRow(data));
     } catch (error) {
       console.error('Error in fetchProfile:', error);
       toast({
@@ -80,7 +81,7 @@ export const useProfile = () => {
 
       if (error) throw error;
 
-      setProfile(data);
+      setProfile(asRow(data));
       toast({
         title: "Success",
         description: "Profile updated successfully",

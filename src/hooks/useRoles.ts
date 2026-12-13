@@ -62,7 +62,6 @@ export const useRoles = () => {
       const { error } = await supabase.rpc('assign_user_role', {
         target_user_id: userId,
         new_role: role,
-        assigner_id: user.id,
       });
 
       if (error) throw error;

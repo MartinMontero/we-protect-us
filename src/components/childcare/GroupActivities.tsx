@@ -7,6 +7,7 @@ import { Plus, Users, Calendar, MapPin, DollarSign, FileText } from 'lucide-reac
 import { CreateActivityDialog } from './CreateActivityDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
+import { asRows } from '@/lib/utils';
 
 interface GroupActivity {
   id: string;
@@ -54,7 +55,7 @@ export const GroupActivities: React.FC = () => {
         participant_count: activity.activity_participants?.length || 0
       }));
       
-      setActivities(activitiesWithCount);
+      setActivities(asRows(activitiesWithCount));
     } catch (error) {
       console.error('Error loading activities:', error);
     } finally {
@@ -223,7 +224,7 @@ export const GroupActivities: React.FC = () => {
                     <Button 
                       onClick={() => joinActivity(activity.id)}
                       className="flex-1"
-                      disabled={activity.max_children && activity.participant_count >= activity.max_children}
+                      disabled={!!activity.max_children && activity.participant_count >= activity.max_children}
                     >
                       {activity.max_children && activity.participant_count >= activity.max_children
                         ? 'Full'

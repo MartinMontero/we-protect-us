@@ -1,8 +1,21 @@
-# Welcome to your Lovable project
+# We Protect Us
 
-## Project info
+A community mutual-aid platform: mutual aid, childcare and eldercare co-ops, food and energy
+security, disaster preparedness, tenant defense, organizing, and community governance.
+React + TypeScript + Vite, with Supabase (Postgres, auth, row-level security) as the backend.
 
-**URL**: https://lovable.dev/projects/a9d43ecc-4044-4f36-8c66-15795c1fec40
+## Getting started
+```sh
+npm ci
+cp .env.example .env.local   # then fill in the Supabase URL and publishable key
+npm run dev                  # http://localhost:8080
+npm run check                # typecheck + lint + build, same as CI
+```
+Environments, database changes and first-admin setup: [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md).
+
+## History
+Scaffolded with Lovable (project a9d43ecc-4044-4f36-8c66-15795c1fec40). Notes from that
+template follow; the Lovable-specific publishing steps may no longer apply.
 
 ## How can I edit this code?
 

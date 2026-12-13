@@ -93,7 +93,7 @@ export const AnalyticsCharts: React.FC = () => {
       // Calculate platform health metrics
       const platformHealth = {
         activeUsers: profiles?.filter(p => {
-          const createdAt = new Date(p.created_at);
+          const createdAt = new Date(p.created_at ?? 0);
           const daysAgo = new Date();
           daysAgo.setDate(daysAgo.getDate() - 30);
           return createdAt > daysAgo;
@@ -118,7 +118,7 @@ export const AnalyticsCharts: React.FC = () => {
 
   const generateUserGrowthData = (profiles: any[], range: string) => {
     const days = range === '7d' ? 7 : range === '30d' ? 30 : 90;
-    const data = [];
+    const data: AnalyticsData['userGrowth'] = [];
     let totalUsers = 0;
 
     for (let i = days - 1; i >= 0; i--) {
@@ -145,7 +145,7 @@ export const AnalyticsCharts: React.FC = () => {
 
   const generateTimeBankData = (transactions: any[], range: string) => {
     const days = range === '7d' ? 7 : range === '30d' ? 30 : 90;
-    const data = [];
+    const data: AnalyticsData['timeBank'] = [];
     let totalHours = 0;
 
     for (let i = days - 1; i >= 0; i--) {

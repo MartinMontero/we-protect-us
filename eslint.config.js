@@ -24,6 +24,9 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "@typescript-eslint/no-unused-vars": "off",
+      // Ratchet: ~70 existing uses are warnings, and CI fails if the total warning count rises
+      // (see package.json "lint:ci"). Remove this override once the count reaches zero.
+      "@typescript-eslint/no-explicit-any": "warn",
     },
   }
 );

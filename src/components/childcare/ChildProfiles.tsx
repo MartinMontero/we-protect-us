@@ -8,6 +8,7 @@ import { AddChildDialog } from './AddChildDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { asRows } from '@/lib/utils';
 
 interface Child {
   id: string;
@@ -42,7 +43,7 @@ export const ChildProfiles: React.FC = () => {
         .order('birth_date', { ascending: false });
 
       if (error) throw error;
-      setChildren(data || []);
+      setChildren(asRows(data));
     } catch (error) {
       toast({
         title: "Error loading children",

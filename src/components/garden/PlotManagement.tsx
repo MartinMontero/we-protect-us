@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { PlotWaitlistDialog } from './PlotWaitlistDialog';
 import { Search, Plus, Users, History } from 'lucide-react';
+import { formatDate } from '@/lib/utils';
 
 export const PlotManagement: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -55,7 +56,7 @@ export const PlotManagement: React.FC = () => {
     return matchesSearch && matchesStatus;
   });
 
-  const getStatusBadgeVariant = (status: string) => {
+  const getStatusBadgeVariant = (status: string | null) => {
     switch (status) {
       case 'available': return 'default';
       case 'assigned': return 'secondary';
@@ -193,7 +194,7 @@ export const PlotManagement: React.FC = () => {
                         <div>
                           <p className="font-medium">{entry.user?.pseudonym}</p>
                           <p className="text-sm text-gray-600">
-                            Joined {new Date(entry.join_date).toLocaleDateString()}
+                            Joined {formatDate(entry.join_date)}
                           </p>
                           {entry.notes && (
                             <p className="text-sm text-gray-500 mt-1">{entry.notes}</p>

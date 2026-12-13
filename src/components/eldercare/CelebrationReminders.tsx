@@ -11,6 +11,7 @@ import { Gift, Calendar, Heart, Cake, PartyPopper, Bell, Plus, X } from 'lucide-
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { asRows } from '@/lib/utils';
 
 interface CelebrationReminder {
   id: string;
@@ -68,7 +69,7 @@ export const CelebrationReminders: React.FC = () => {
         .order('celebration_date', { ascending: true });
 
       if (error) throw error;
-      setReminders(data || []);
+      setReminders(asRows(data));
     } catch (error) {
       console.error('Error loading reminders:', error);
     } finally {

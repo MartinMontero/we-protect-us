@@ -11,6 +11,7 @@ import { Calendar, Clock, MapPin, User, Bell, CheckCircle, AlertTriangle } from 
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { asRows } from '@/lib/utils';
 
 interface VisitRequest {
   id: string;
@@ -78,7 +79,7 @@ export const VisitCoordination: React.FC = () => {
         .order('scheduled_date', { ascending: true });
 
       if (error) throw error;
-      setVisits(data || []);
+      setVisits(asRows(data));
     } catch (error) {
       console.error('Error loading visits:', error);
     } finally {

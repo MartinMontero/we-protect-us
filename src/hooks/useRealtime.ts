@@ -38,7 +38,7 @@ export const useRealtime = ({
           table,
           filter,
         } as any,
-        (payload) => {
+        (payload: any) => {
           console.log(`Real-time update for ${table}:`, payload);
           
           switch (payload.eventType) {

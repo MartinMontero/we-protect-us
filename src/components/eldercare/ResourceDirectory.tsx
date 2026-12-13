@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Search, Phone, Mail, Globe, MapPin, Star, Car, Utensils, Heart, Home, DollarSign, Shield, Laptop, Users } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { asRows } from '@/lib/utils';
 
 interface SeniorResource {
   id: string;
@@ -63,7 +64,7 @@ export const ResourceDirectory: React.FC = () => {
         .order('resource_name');
 
       if (error) throw error;
-      setResources(data || []);
+      setResources(asRows(data));
     } catch (error) {
       console.error('Error loading resources:', error);
     } finally {
@@ -115,7 +116,7 @@ export const ResourceDirectory: React.FC = () => {
   };
 
   const renderRating = (rating: number) => {
-    const stars = [];
+    const stars: React.ReactNode[] = [];
     for (let i = 1; i <= 5; i++) {
       stars.push(
         <Star

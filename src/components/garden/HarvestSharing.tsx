@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { Share, Plus, MapPin, Calendar, User } from 'lucide-react';
 import { format } from 'date-fns';
+import { formatDate } from '@/lib/utils';
 
 export const HarvestSharing: React.FC = () => {
   const { user } = useAuth();
@@ -254,7 +255,7 @@ export const HarvestSharing: React.FC = () => {
                       
                       <div className="flex items-center gap-2 text-gray-600">
                         <Calendar className="w-4 h-4" />
-                        <span>Shared {format(new Date(share.created_at), 'MMM d, yyyy')}</span>
+                        <span>Shared {formatDate(share.created_at)}</span>
                       </div>
                       
                       {share.notes && (
@@ -308,7 +309,7 @@ export const HarvestSharing: React.FC = () => {
                   </div>
                   <div className="text-right text-sm text-gray-500">
                     <p>Claimed by {share.claimer?.pseudonym}</p>
-                    <p>{format(new Date(share.claimed_at), 'MMM d')}</p>
+                    <p>{formatDate(share.claimed_at)}</p>
                   </div>
                 </div>
               ))}

@@ -34,7 +34,7 @@ export const TrustBuilding: React.FC = () => {
           years_experience,
           care_philosophy,
           member_skill_badges(badge_type),
-          caregiver_reviews:caregiver_reviews(rating, review_text, tags)
+          caregiver_reviews!caregiver_reviews_caregiver_id_fkey(rating, review_text, tags)
         `)
         .eq('verification_status', 'approved')
         .limit(6);
@@ -44,8 +44,8 @@ export const TrustBuilding: React.FC = () => {
       // Transform data to match interface
       const transformedData: CaregiverProfile[] = (data || []).map(item => ({
         ...item,
-        reviews: item.caregiver_reviews || []
-      }));
+        reviews: Array.isArray(item.caregiver_reviews) ? item.caregiver_reviews : []
+      })) as CaregiverProfile[];
       
       setCaregivers(transformedData);
     } catch (error) {

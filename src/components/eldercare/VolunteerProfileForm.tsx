@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Plus, X, Users, Heart, Calendar, Award } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { asRow } from '@/lib/utils';
 
 interface VolunteerProfile {
   id?: string;
@@ -66,7 +67,7 @@ export const VolunteerProfileForm: React.FC = () => {
       if (error && error.code !== 'PGRST116') throw error;
       
       if (data) {
-        setProfile(data);
+        setProfile(asRow(data));
       }
     } catch (error) {
       console.error('Error loading profile:', error);

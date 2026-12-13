@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/components/ui/use-toast';
+import { asRows } from '@/lib/utils';
 
 export interface TrustRelation {
   id: string;
@@ -38,7 +39,7 @@ export const useTrustRelations = () => {
 
       if (error) throw error;
 
-      setRelations(data || []);
+      setRelations(asRows(data));
     } catch (error) {
       console.error('Error fetching trust relations:', error);
       toast({

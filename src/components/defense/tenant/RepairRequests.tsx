@@ -9,6 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { FileText, Plus, Camera, Clock, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Json } from '@/integrations/supabase/types';
+import { asRows } from '@/lib/utils';
 
 interface TenantIssue {
   id: string;
@@ -46,11 +47,11 @@ export const RepairRequests: React.FC = () => {
             address
           )
         `)
-        .eq('reporter_id', user?.id)
+        .eq('reporter_id', user?.id ?? '')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      setIssues(data || []);
+      setIssues(asRows(data));
     } catch (error) {
       console.error('Error fetching issues:', error);
       toast({

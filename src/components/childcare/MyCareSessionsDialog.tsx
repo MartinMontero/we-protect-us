@@ -60,7 +60,7 @@ export const MyCareSessionsDialog: React.FC<MyCareSessionsDialogProps> = ({
         ...item,
         care_requests: Array.isArray(item.care_requests) ? item.care_requests[0] : item.care_requests,
         profiles: Array.isArray(item.profiles) ? item.profiles[0] : item.profiles
-      }));
+      })) as CareSession[];
       
       setSessions(transformedData);
     } catch (error) {
