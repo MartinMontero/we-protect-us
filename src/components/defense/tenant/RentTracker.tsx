@@ -9,6 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Plus, TrendingUp, AlertTriangle, DollarSign } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { Json } from '@/integrations/supabase/types';
+import { asRows } from '@/lib/utils';
 
 interface RentRecord {
   id: string;
@@ -47,10 +48,10 @@ export const RentTracker: React.FC = () => {
             landlord_name
           )
         `)
-        .eq('tenant_id', user?.id);
+        .eq('tenant_id', user?.id ?? '');
 
       if (error) throw error;
-      setRentRecords(data || []);
+      setRentRecords(asRows(data));
     } catch (error) {
       console.error('Error fetching rent records:', error);
       toast({

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Package, TrendingUp, Users, AlertCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { asRows } from '@/lib/utils';
 
 interface ResourceDistribution {
   id: string;
@@ -48,7 +49,7 @@ export const ResourceDistributionTracker: React.FC = () => {
 
       if (error) throw error;
 
-      const mappedDistributions: ResourceDistribution[] = (data || []).map(dist => {
+      const mappedDistributions: ResourceDistribution[] = asRows<ResourceDistribution>((data || []).map(dist => {
         // Safely extract donor profile
         const donorProfile = dist.donor_profile && 
           dist.donor_profile !== null &&
@@ -83,7 +84,7 @@ export const ResourceDistributionTracker: React.FC = () => {
           donor_profile: donorProfile,
           recipient_profile: recipientProfile,
         };
-      });
+      }));
 
       setDistributions(mappedDistributions);
     } catch (error) {

@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { TrendingUp, Users, Clock, DollarSign, Network, Heart } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { asRows, asRow } from '@/lib/utils';
 
 interface SolidarityMetrics {
   total_hours_exchanged: number;
@@ -38,12 +39,12 @@ export const SolidarityProjections: React.FC = () => {
         .limit(30);
 
       if (historicalError) throw historicalError;
-      setMetrics(historical || []);
+      setMetrics(asRows(historical));
       
       // Get current day metrics
       const today = new Date().toISOString().split('T')[0];
       const currentDay = historical?.find(m => m.date === today);
-      setCurrentMetrics(currentDay || null);
+      setCurrentMetrics(currentDay ? asRow(currentDay) : null);
 
     } catch (error) {
       console.error('Error fetching solidarity metrics:', error);

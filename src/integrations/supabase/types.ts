@@ -7,6 +7,11 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
   public: {
     Tables: {
       activity_participants: {
@@ -20,6 +25,7 @@ export type Database = {
           signed_up_at: string | null
           special_instructions: string | null
         }
+        ComputedFields: never
         Insert: {
           activity_id: string
           children_ids: string[]
@@ -75,6 +81,7 @@ export type Database = {
           target_signatures: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           action_items?: Json | null
           campaign_name: string
@@ -120,6 +127,7 @@ export type Database = {
           participant_id: string
           quantity_requested: number
         }
+        ComputedFields: never
         Insert: {
           bulk_order_id: string
           created_at?: string | null
@@ -167,6 +175,7 @@ export type Database = {
           supplier: string | null
           unit_price: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_quantity?: number | null
@@ -221,6 +230,7 @@ export type Database = {
           scheduled_date: string | null
           security_considerations: string | null
         }
+        ComputedFields: never
         Insert: {
           action_name: string
           action_type: string
@@ -277,6 +287,7 @@ export type Database = {
           story_title: string
           storyteller_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           consent_for_media?: boolean | null
@@ -321,6 +332,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           attachment_url?: string | null
           care_session_id: string
@@ -370,6 +382,7 @@ export type Database = {
           points_change: number
           transaction_type: string
         }
+        ComputedFields: never
         Insert: {
           care_session_id?: string | null
           created_at?: string | null
@@ -426,6 +439,7 @@ export type Database = {
           status: Database["public"]["Enums"]["care_request_status"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           care_instructions?: string | null
           caregiver_id?: string | null
@@ -505,6 +519,7 @@ export type Database = {
           status: Database["public"]["Enums"]["session_status"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_end?: string | null
           actual_start?: string | null
@@ -583,6 +598,7 @@ export type Database = {
           tags: string[] | null
           would_recommend: boolean | null
         }
+        ComputedFields: never
         Insert: {
           care_session_id: string
           caregiver_id: string
@@ -644,6 +660,7 @@ export type Database = {
           time_period: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description: string
@@ -688,6 +705,7 @@ export type Database = {
           reminder_days_before: number[] | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           celebration_date: string
           celebration_type: string
@@ -742,6 +760,7 @@ export type Database = {
           special_needs: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           allergies?: string[] | null
           birth_date: string
@@ -808,6 +827,7 @@ export type Database = {
           power_source: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           access_level?: string | null
           backup_power_hours?: number | null
@@ -871,6 +891,7 @@ export type Database = {
           sharing_conditions: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           access_instructions?: string | null
           availability_status?: string | null
@@ -930,6 +951,7 @@ export type Database = {
           temperature: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bin_name: string
           created_at?: string | null
@@ -970,6 +992,7 @@ export type Database = {
           signed_date: string
           witness_signature: string | null
         }
+        ComputedFields: never
         Insert: {
           child_id: string
           created_at?: string | null
@@ -1027,6 +1050,7 @@ export type Database = {
           violation_date: string
           violation_type: string
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           created_at?: string | null
@@ -1065,6 +1089,7 @@ export type Database = {
           progress_percentage: number | null
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           course_id: string
@@ -1107,6 +1132,7 @@ export type Database = {
           updated_at: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           assignments?: Json | null
           content: string
@@ -1164,6 +1190,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           creator_id: string
@@ -1220,6 +1247,7 @@ export type Database = {
           plot_id: string
           variety: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_harvest_date?: string | null
           companion_plants?: string[] | null
@@ -1287,6 +1315,7 @@ export type Database = {
           updated_at: string | null
           utilities_affected: string[] | null
         }
+        ComputedFields: never
         Insert: {
           access_blocked?: boolean | null
           assigned_to?: string | null
@@ -1351,6 +1380,7 @@ export type Database = {
           units_proposed: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           affordable_units?: number | null
@@ -1405,6 +1435,7 @@ export type Database = {
           updated_at: string | null
           volunteer_needed_count: number | null
         }
+        ComputedFields: never
         Insert: {
           access_requirements?: string[] | null
           address: string
@@ -1468,6 +1499,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility_features?: string[] | null
           activity_type?: string | null
@@ -1517,6 +1549,7 @@ export type Database = {
           special_needs: string | null
           transportation_needed: boolean | null
         }
+        ComputedFields: never
         Insert: {
           activity_id: string
           attendance_status?: string | null
@@ -1570,6 +1603,7 @@ export type Database = {
           special_instructions: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility_needs?: string[] | null
           address?: string | null
@@ -1633,6 +1667,7 @@ export type Database = {
           recovery_mode_enabled: boolean | null
           ushahidi_enabled: boolean | null
         }
+        ComputedFields: never
         Insert: {
           activated_by?: string | null
           activation_location_lat: number
@@ -1698,6 +1733,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           affected_areas?: string[] | null
           alert_type: string
@@ -1743,6 +1779,7 @@ export type Database = {
           priority_order: number | null
           relationship: Database["public"]["Enums"]["emergency_contact_relationship"]
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           child_id: string
@@ -1803,6 +1840,7 @@ export type Database = {
           water_available: boolean | null
           wheelchair_accessible: boolean | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           amenities?: string[] | null
@@ -1874,6 +1912,7 @@ export type Database = {
           sharing_terms: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           asset_name: string
           asset_type: Database["public"]["Enums"]["energy_asset_type"]
@@ -1929,6 +1968,7 @@ export type Database = {
           recommendations: Json | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           audit_date?: string | null
@@ -1982,6 +2022,7 @@ export type Database = {
           updated_at: string | null
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category: string
@@ -2038,6 +2079,7 @@ export type Database = {
           verified: boolean | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           average_rating?: number | null
           certifications?: string[] | null
@@ -2095,6 +2137,7 @@ export type Database = {
           timeline_start: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           benefits?: Json | null
           coordinator_id: string
@@ -2156,6 +2199,7 @@ export type Database = {
           tags: string[] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_instructions?: string | null
           created_at?: string | null
@@ -2213,6 +2257,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility_level: string
           alternative_route_ids?: string[] | null
@@ -2261,6 +2306,7 @@ export type Database = {
           notification_preferences: Json | null
           relationship: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           elder_id: string
@@ -2310,6 +2356,7 @@ export type Database = {
           sustainability_notes: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           access_instructions?: string | null
           asset_name: string
@@ -2369,6 +2416,7 @@ export type Database = {
           volunteer_needs: Json | null
           vulnerable_households: string[] | null
         }
+        ComputedFields: never
         Insert: {
           activation_date?: string | null
           affected_area?: Json | null
@@ -2422,6 +2470,7 @@ export type Database = {
           temperature_sensor_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility_features?: string[] | null
           address: string
@@ -2478,6 +2527,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category: string
@@ -2526,10 +2576,11 @@ export type Database = {
           planting_schedule: Json | null
           resource_needs: Json | null
           status: string | null
-          target_crops: Json
+          target_crops: NonNullable<Json>
           target_season: Database["public"]["Enums"]["harvest_season"]
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           community_goals?: string | null
           coordinator_id: string
@@ -2541,7 +2592,7 @@ export type Database = {
           planting_schedule?: Json | null
           resource_needs?: Json | null
           status?: string | null
-          target_crops: Json
+          target_crops: NonNullable<Json>
           target_season: Database["public"]["Enums"]["harvest_season"]
           updated_at?: string | null
         }
@@ -2556,7 +2607,7 @@ export type Database = {
           planting_schedule?: Json | null
           resource_needs?: Json | null
           status?: string | null
-          target_crops?: Json
+          target_crops?: NonNullable<Json>
           target_season?: Database["public"]["Enums"]["harvest_season"]
           updated_at?: string | null
         }
@@ -2574,6 +2625,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category: string
@@ -2623,6 +2675,7 @@ export type Database = {
           updated_at: string | null
           water_access: boolean | null
         }
+        ComputedFields: never
         Insert: {
           assigned_date?: string | null
           coordinates?: Json | null
@@ -2682,6 +2735,7 @@ export type Database = {
           transportation_needed: boolean | null
           volunteer_spots_needed: number | null
         }
+        ComputedFields: never
         Insert: {
           asset_id?: string | null
           available_produce: string
@@ -2743,6 +2797,7 @@ export type Database = {
           scheduled_date: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           age_max?: number | null
@@ -2803,6 +2858,7 @@ export type Database = {
           quantity: string
           unit: string
         }
+        ComputedFields: never
         Insert: {
           available_date?: string | null
           claimed_at?: string | null
@@ -2864,6 +2920,7 @@ export type Database = {
           special_needs_members: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility_requirements?: string[] | null
           address: string
@@ -2912,6 +2969,7 @@ export type Database = {
           reviewer_id: string
           would_recommend: boolean | null
         }
+        ComputedFields: never
         Insert: {
           completion_date?: string | null
           created_at?: string | null
@@ -2957,6 +3015,7 @@ export type Database = {
           service_name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           api_endpoint?: string | null
           api_key_name?: string | null
@@ -2997,6 +3056,7 @@ export type Database = {
           updated_at: string | null
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           content: string
@@ -3035,6 +3095,7 @@ export type Database = {
           started_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           completed_courses?: string[] | null
@@ -3084,6 +3145,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           course_sequence?: Json | null
           created_at?: string | null
@@ -3135,6 +3197,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           course_id?: string | null
           created_at?: string | null
@@ -3205,6 +3268,7 @@ export type Database = {
           status: Database["public"]["Enums"]["legal_case_status"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_advocate?: string | null
           case_description: string
@@ -3250,6 +3314,7 @@ export type Database = {
           last_updated: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           applicable_situations?: Json | null
           category: string
@@ -3289,6 +3354,7 @@ export type Database = {
           relationship: string
           verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           contacted_date?: string | null
           created_at?: string | null
@@ -3334,6 +3400,7 @@ export type Database = {
           member_id: string
           verified: boolean | null
         }
+        ComputedFields: never
         Insert: {
           badge_type: Database["public"]["Enums"]["skill_badge_type"]
           certificate_url?: string | null
@@ -3381,6 +3448,7 @@ export type Database = {
           verified_date: string | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           available_for_emergency?: boolean | null
           certifications?: string[] | null
@@ -3429,6 +3497,7 @@ export type Database = {
           verification_notes: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           background_check_completed?: boolean | null
           background_check_provider?: string | null
@@ -3484,6 +3553,7 @@ export type Database = {
           location_lng: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           connection_strength?: number | null
           created_at?: string | null
@@ -3519,6 +3589,7 @@ export type Database = {
       mutual_aid_posts: {
         Row: {
           category: Database["public"]["Enums"]["need_category"]
+          contact_info: string | null
           created_at: string | null
           description: string
           expires_at: string | null
@@ -3528,6 +3599,7 @@ export type Database = {
           radius_km: number | null
           skills_needed: string[] | null
           status: Database["public"]["Enums"]["fulfillment_status"] | null
+          tags: string[] | null
           time_commitment_hours: number | null
           title: string
           type: string
@@ -3535,8 +3607,10 @@ export type Database = {
           urgency: Database["public"]["Enums"]["urgency_level"] | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["need_category"]
+          contact_info?: string | null
           created_at?: string | null
           description: string
           expires_at?: string | null
@@ -3546,6 +3620,7 @@ export type Database = {
           radius_km?: number | null
           skills_needed?: string[] | null
           status?: Database["public"]["Enums"]["fulfillment_status"] | null
+          tags?: string[] | null
           time_commitment_hours?: number | null
           title: string
           type: string
@@ -3555,6 +3630,7 @@ export type Database = {
         }
         Update: {
           category?: Database["public"]["Enums"]["need_category"]
+          contact_info?: string | null
           created_at?: string | null
           description?: string
           expires_at?: string | null
@@ -3564,6 +3640,7 @@ export type Database = {
           radius_km?: number | null
           skills_needed?: string[] | null
           status?: Database["public"]["Enums"]["fulfillment_status"] | null
+          tags?: string[] | null
           time_commitment_hours?: number | null
           title?: string
           type?: string
@@ -3591,6 +3668,7 @@ export type Database = {
           redirect_url: string | null
           state: string
         }
+        ComputedFields: never
         Insert: {
           code_verifier?: string | null
           created_at?: string
@@ -3613,7 +3691,7 @@ export type Database = {
       }
       offline_messages: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string | null
           delivered_at: string | null
           expires_at: string | null
@@ -3624,8 +3702,9 @@ export type Database = {
           recipient_id: string | null
           sender_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           created_at?: string | null
           delivered_at?: string | null
           expires_at?: string | null
@@ -3637,7 +3716,7 @@ export type Database = {
           sender_id?: string | null
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string | null
           delivered_at?: string | null
           expires_at?: string | null
@@ -3676,6 +3755,7 @@ export type Database = {
           updated_at: string | null
           victory_metrics: Json | null
         }
+        ComputedFields: never
         Insert: {
           campaign_name: string
           campaign_timeline?: Json | null
@@ -3723,6 +3803,7 @@ export type Database = {
           plot_id: string
           start_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           crops_grown?: string[] | null
@@ -3771,6 +3852,7 @@ export type Database = {
           priority_score: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -3819,6 +3901,7 @@ export type Database = {
             | null
           verified_by_officials: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description: string
@@ -3871,6 +3954,7 @@ export type Database = {
           recommended_quantity: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           checked?: boolean | null
@@ -3937,6 +4021,7 @@ export type Database = {
           vulnerability_factors: string[] | null
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           avatar_url?: string | null
@@ -4004,6 +4089,7 @@ export type Database = {
           title: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           collaboration_open?: boolean | null
           created_at?: string | null
@@ -4036,7 +4122,7 @@ export type Database = {
       }
       property_alerts: {
         Row: {
-          alert_details: Json
+          alert_details: NonNullable<Json>
           alert_type: Database["public"]["Enums"]["property_alert_type"]
           created_at: string | null
           expires_at: string | null
@@ -4047,8 +4133,9 @@ export type Database = {
           property_address: string
           source_url: string | null
         }
+        ComputedFields: never
         Insert: {
-          alert_details: Json
+          alert_details: NonNullable<Json>
           alert_type: Database["public"]["Enums"]["property_alert_type"]
           created_at?: string | null
           expires_at?: string | null
@@ -4060,7 +4147,7 @@ export type Database = {
           source_url?: string | null
         }
         Update: {
-          alert_details?: Json
+          alert_details?: NonNullable<Json>
           alert_type?: Database["public"]["Enums"]["property_alert_type"]
           created_at?: string | null
           expires_at?: string | null
@@ -4080,7 +4167,7 @@ export type Database = {
           created_at: string | null
           helpful_votes: number | null
           id: string
-          ingredients: Json
+          ingredients: NonNullable<Json>
           instructions: string
           local_substitutions: Json | null
           nutrition_notes: string | null
@@ -4091,13 +4178,14 @@ export type Database = {
           servings: number | null
           tags: string[] | null
         }
+        ComputedFields: never
         Insert: {
           contributor_id: string
           cook_time_minutes?: number | null
           created_at?: string | null
           helpful_votes?: number | null
           id?: string
-          ingredients: Json
+          ingredients: NonNullable<Json>
           instructions: string
           local_substitutions?: Json | null
           nutrition_notes?: string | null
@@ -4114,7 +4202,7 @@ export type Database = {
           created_at?: string | null
           helpful_votes?: number | null
           id?: string
-          ingredients?: Json
+          ingredients?: NonNullable<Json>
           instructions?: string
           local_substitutions?: Json | null
           nutrition_notes?: string | null
@@ -4137,6 +4225,7 @@ export type Database = {
           response: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -4185,6 +4274,7 @@ export type Database = {
           unit_number: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -4234,6 +4324,7 @@ export type Database = {
           unit_count: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           contact_info?: Json | null
@@ -4276,6 +4367,7 @@ export type Database = {
           start_date: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           borrower_id: string
           created_at?: string | null
@@ -4334,6 +4426,7 @@ export type Database = {
           volunteer_id: string | null
           volunteer_signature: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delivered_at?: string | null
@@ -4436,6 +4529,7 @@ export type Database = {
           updated_at: string | null
           urgency: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           fulfilled_by?: string | null
@@ -4502,6 +4596,7 @@ export type Database = {
           user_id: string
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_info?: string | null
           contact_method?: string | null
@@ -4556,6 +4651,7 @@ export type Database = {
           updated_at: string | null
           variety_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           crop_type: string
@@ -4613,6 +4709,7 @@ export type Database = {
           verified: boolean | null
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           accessibility_features?: string[] | null
           address?: string | null
@@ -4666,6 +4763,7 @@ export type Database = {
           session_id: string
           time_credits_earned: number | null
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean | null
           feedback_rating?: number | null
@@ -4706,6 +4804,7 @@ export type Database = {
           requirements: Json | null
           skill_id: string | null
         }
+        ComputedFields: never
         Insert: {
           badge_image_url?: string | null
           badge_name: string
@@ -4744,6 +4843,7 @@ export type Database = {
           skill_name: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string | null
@@ -4776,6 +4876,7 @@ export type Database = {
           vulnerability_support_ratio: number | null
           wealth_circulated: number | null
         }
+        ComputedFields: never
         Insert: {
           active_participants?: number | null
           created_at?: string | null
@@ -4815,6 +4916,7 @@ export type Database = {
           topics: string[] | null
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           date_recorded?: string | null
@@ -4867,6 +4969,7 @@ export type Database = {
           updated_at: string | null
           volunteer_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           elder_id: string
@@ -4925,6 +5028,7 @@ export type Database = {
           status: Database["public"]["Enums"]["tenant_issue_status"] | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           date_reported?: string | null
@@ -4975,6 +5079,7 @@ export type Database = {
           skill_category: string
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -5041,6 +5146,7 @@ export type Database = {
           severity: string
           tool_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -5102,6 +5208,7 @@ export type Database = {
           tool_id: string
           volunteer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_date?: string | null
           cost?: number | null
@@ -5157,6 +5264,7 @@ export type Database = {
           tool_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_return_date?: string | null
           borrower_id: string
@@ -5219,6 +5327,7 @@ export type Database = {
           qr_code: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           availability_status?: boolean | null
           category: Database["public"]["Enums"]["tool_category"]
@@ -5285,6 +5394,7 @@ export type Database = {
           vehicle_type: string
           wheelchair_accessible: boolean | null
         }
+        ComputedFields: never
         Insert: {
           cargo_capacity?: string | null
           contact_method?: string | null
@@ -5346,6 +5456,7 @@ export type Database = {
           updated_at: string | null
           wheelchair_needed: boolean | null
         }
+        ComputedFields: never
         Insert: {
           assigned_driver_id?: string | null
           created_at?: string | null
@@ -5413,6 +5524,7 @@ export type Database = {
           trust_level: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           from_user_id: string
@@ -5457,6 +5569,7 @@ export type Database = {
           user_id: string
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           badge_id: string
           earned_at?: string | null
@@ -5491,6 +5604,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by: string
@@ -5528,6 +5642,7 @@ export type Database = {
           user_id: string
           years_experience: number | null
         }
+        ComputedFields: never
         Insert: {
           availability_schedule?: Json | null
           bio?: string | null
@@ -5588,6 +5703,7 @@ export type Database = {
           sync_status: string | null
           ushahidi_post_id: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
@@ -5631,6 +5747,7 @@ export type Database = {
           user_id: string
           utility_provider: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           carbon_footprint_kg?: number | null
@@ -5679,6 +5796,7 @@ export type Database = {
           visit_request_id: string
           volunteer_id: string
         }
+        ComputedFields: never
         Insert: {
           actual_end_time?: string | null
           actual_start_time?: string | null
@@ -5755,6 +5873,7 @@ export type Database = {
           visit_type: string
           volunteer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -5829,6 +5948,7 @@ export type Database = {
           updated_at: string | null
           volunteer_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_type: string
           completion_notes?: string | null
@@ -5888,6 +6008,7 @@ export type Database = {
           status: string | null
           volunteer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           completed_at?: string | null
@@ -5947,6 +6068,7 @@ export type Database = {
           updated_at: string | null
           volunteer_id: string
         }
+        ComputedFields: never
         Insert: {
           availability_days?: string[] | null
           availability_times?: Json | null
@@ -5997,6 +6119,7 @@ export type Database = {
           title: string
           tools_needed: string[] | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -6041,6 +6164,7 @@ export type Database = {
           signed_up_at: string | null
           work_party_id: string
         }
+        ComputedFields: never
         Insert: {
           attended?: boolean | null
           id?: string
@@ -6078,7 +6202,7 @@ export type Database = {
     }
     Functions: {
       assign_user_role: {
-        Args: { target_user_id: string; new_role: string; assigner_id: string }
+        Args: { new_role: string; target_user_id: string }
         Returns: undefined
       }
       calculate_network_density: {
@@ -6089,29 +6213,26 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
-      get_user_role: {
-        Args: Record<PropertyKey, never> | { user_id?: string }
-        Returns: string
-      }
+      get_user_role: { Args: { user_id?: string }; Returns: string }
       get_users_with_profiles: {
         Args: Record<PropertyKey, never>
         Returns: {
-          id: string
-          pseudonym: string
           bio: string
-          trust_score: number
           care_points_balance: number
           created_at: string
+          id: string
+          pseudonym: string
           role: string
+          trust_score: number
         }[]
       }
       get_users_with_roles: {
         Args: Record<PropertyKey, never>
         Returns: {
-          user_id: string
+          assigned_at: string
           pseudonym: string
           role: string
-          assigned_at: string
+          user_id: string
         }[]
       }
       update_solidarity_metrics: {
@@ -6264,21 +6385,25 @@ export type Database = {
   }
 }
 
-type DefaultSchema = Database[Extract<keyof Database, "public">]
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    | { schema: keyof Database },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-        Database[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? (Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-      Database[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R
@@ -6296,14 +6421,16 @@ export type Tables<
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
-    | { schema: keyof Database },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
@@ -6319,14 +6446,16 @@ export type TablesInsert<
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
-    | { schema: keyof Database },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof Database
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
@@ -6342,14 +6471,16 @@ export type TablesUpdate<
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
-    | { schema: keyof Database },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof Database
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof Database }
-  ? Database[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
@@ -6357,14 +6488,16 @@ export type Enums<
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof Database },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
-    schema: keyof Database
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
-    ? keyof Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof Database }
-  ? Database[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never

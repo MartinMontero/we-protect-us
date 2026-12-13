@@ -7,6 +7,7 @@ import { Clock, TrendingUp, Calendar, Award, Plus, Minus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { asRows } from '@/lib/utils';
 
 interface PointsTransaction {
   id: string;
@@ -65,7 +66,7 @@ export const CarePointsTracker: React.FC = () => {
           current_balance: profile?.care_points_balance || 0,
           points_earned: earned,
           points_spent: spent,
-          recent_transactions: transactions || [],
+          recent_transactions: asRows(transactions),
         });
       }
     } catch (error) {

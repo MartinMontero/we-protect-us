@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { BookOpen } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { asRows } from '@/lib/utils';
 
 interface CaseStudy {
   id: string;
@@ -46,7 +47,7 @@ export const HistoricalContext: React.FC<HistoricalContextProps> = ({ category }
 
       const { data, error } = await query;
       if (error) throw error;
-      setCaseStudies(data || []);
+      setCaseStudies(asRows(data));
     } catch (error) {
       console.error('Error fetching case studies:', error);
     } finally {

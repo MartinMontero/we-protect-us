@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/components/ui/use-toast';
+import { asRows } from '@/lib/utils';
 
 export interface IntegrationConfig {
   id: string;
@@ -85,7 +86,7 @@ export const useIntegrations = () => {
       if (error) throw error;
 
       // Transform the data to match our interface
-      const transformedData: IntegrationConfig[] = (data || []).map(item => ({
+      const transformedData: IntegrationConfig[] = asRows<IntegrationConfig>((data || []).map(item => ({
         id: item.id,
         service_name: item.service_name,
         api_endpoint: item.api_endpoint || '',
@@ -96,7 +97,7 @@ export const useIntegrations = () => {
           : {},
         health_status: item.health_status,
         last_health_check: item.last_health_check,
-      }));
+      })));
 
       setIntegrations(transformedData);
     } catch (error) {

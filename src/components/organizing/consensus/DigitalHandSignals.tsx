@@ -61,7 +61,7 @@ export const DigitalHandSignals: React.FC = () => {
     }
   ];
 
-  const handleSignal = (signalId: string) => {
+  const handleSignal = (signalId: keyof typeof signalCounts) => {
     setCurrentSignal(signalId);
     setSignalCounts(prev => ({
       ...prev,
@@ -96,7 +96,7 @@ export const DigitalHandSignals: React.FC = () => {
         {signals.map((signal) => {
           const Icon = signal.icon;
           const isActive = currentSignal === signal.id;
-          const count = signalCounts[signal.id];
+          const count = signalCounts[signal.id as keyof typeof signalCounts];
           
           return (
             <Button
@@ -105,7 +105,7 @@ export const DigitalHandSignals: React.FC = () => {
               className={`h-auto p-4 flex flex-col items-center gap-2 relative ${
                 isActive ? signal.color : ''
               }`}
-              onClick={() => handleSignal(signal.id)}
+              onClick={() => handleSignal(signal.id as keyof typeof signalCounts)}
             >
               <Icon className={`w-6 h-6 ${isActive ? '' : 'text-gray-600'}`} />
               <div className="text-center">

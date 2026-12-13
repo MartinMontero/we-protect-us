@@ -8,6 +8,7 @@ import { Video, Users, Calendar, Music, Gamepad2, BookOpen, Heart, Camera, Clock
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { asRows } from '@/lib/utils';
 
 interface GroupActivity {
   id: string;
@@ -55,7 +56,7 @@ export const SocialEngagement: React.FC = () => {
         .order('scheduled_date', { ascending: true });
 
       if (error) throw error;
-      setActivities(data || []);
+      setActivities(asRows(data));
     } catch (error) {
       console.error('Error loading activities:', error);
     } finally {

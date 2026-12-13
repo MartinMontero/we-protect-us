@@ -50,7 +50,7 @@ export const CareRequestsList: React.FC = () => {
       const transformedData: CareRequest[] = (data || []).map(item => ({
         ...item,
         profiles: Array.isArray(item.profiles) ? item.profiles[0] : item.profiles
-      }));
+      })) as CareRequest[];
       
       setRequests(transformedData);
     } catch (error) {

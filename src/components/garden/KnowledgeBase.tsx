@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { BookOpen, Search, Plus, ThumbsUp, User, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
+import { formatDate } from '@/lib/utils';
 
 export const KnowledgeBase: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -127,7 +128,7 @@ export const KnowledgeBase: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
-                      <span>{format(new Date(entry.created_at), 'MMM d, yyyy')}</span>
+                      <span>{formatDate(entry.created_at)}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <ThumbsUp className="w-4 h-4" />

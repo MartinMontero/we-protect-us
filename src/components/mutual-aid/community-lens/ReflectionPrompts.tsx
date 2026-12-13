@@ -55,7 +55,7 @@ export const ReflectionPrompts: React.FC<ReflectionPromptsProps> = ({
     ];
 
     // Customize prompts based on post type and category
-    let customPrompts = [...basePrompts];
+    const customPrompts = [...basePrompts];
     
     if (postType === 'request') {
       customPrompts.push({
@@ -88,7 +88,7 @@ export const ReflectionPrompts: React.FC<ReflectionPromptsProps> = ({
       const { error } = await supabase
         .from('reflections')
         .insert({
-          user_id: (await supabase.auth.getUser()).data.user?.id,
+          user_id: (await supabase.auth.getUser()).data.user?.id ?? '',
           mutual_aid_post_id: postId,
           prompt_type: selectedReflection,
           prompt_text: reflectionPrompts.find(p => p.type === selectedReflection)?.text || '',

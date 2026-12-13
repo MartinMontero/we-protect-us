@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Users, CheckCircle, AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { asRows } from '@/lib/utils';
 
 interface VolunteerMatch {
   id: string;
@@ -45,7 +46,7 @@ export const VolunteerMatchingPanel: React.FC = () => {
 
       if (error) throw error;
 
-      const mappedMatches: VolunteerMatch[] = (data || []).map(match => {
+      const mappedMatches: VolunteerMatch[] = asRows<VolunteerMatch>((data || []).map(match => {
         // Safely extract volunteer profile
         const volunteerProfile = match.volunteer_profile && 
           match.volunteer_profile !== null &&
@@ -79,7 +80,7 @@ export const VolunteerMatchingPanel: React.FC = () => {
           volunteer_profile: volunteerProfile,
           mutual_aid_post: mutualAidPost,
         };
-      });
+      }));
 
       setMatches(mappedMatches);
     } catch (error) {
